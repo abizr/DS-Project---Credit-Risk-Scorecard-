@@ -1,0 +1,12 @@
+data/
+models/
+.venv/
+*.parquet
+spark-warehouse/
+metastore_db/
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+derby.log
+results.zip

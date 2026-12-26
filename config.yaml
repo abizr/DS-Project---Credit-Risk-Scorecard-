@@ -1,0 +1,38 @@
+split:
+  train: [2012-01-01, 2013-12-31]
+  valid: [2014-01-01, 2014-12-31]
+  test: [2015-01-01, 2015-12-31]
+leakage:
+  min_bads_per_split: 5000
+  single_feature_auc_max: 0.70
+  int_rate_corr_max: 0.80
+  int_rate_r2_max: 0.70
+  monthly_missing_jump_pp: 30
+  min_month_rows: 200
+  shap_top_share_max: 0.40
+  iv_suspicious: 0.50
+  label_shuffle_auc_band: [0.47, 0.53]
+  shuffle_max_rows: 200000
+  train_valid_auc_gap_max: 0.05
+  valid_test_auc_gap_max: 0.03
+  oot_auc_investigate_above: 0.72
+features:
+  exclude: []  # drop candidate features here (note why in docs/leakage_audit.md); never relax a gate instead
+scorecard:
+  base_score: 600
+  base_odds: 50
+  pdo: 20
+  iv_min: 0.02
+  corr_max: 0.70
+monitoring:
+  psi_watch: 0.10
+  psi_retrain: 0.25
+strategy:
+  n_bands: 5
+  target_bad_rate_ratio: 0.75
+paths:
+  raw_csv: data/raw/accepted.csv
+  work_dir: .
+sampling:
+  sample_frac: null
+seed: 42

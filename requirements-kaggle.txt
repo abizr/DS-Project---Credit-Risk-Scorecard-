@@ -1,0 +1,12 @@
+# Packages to add on top of a notebook image (Kaggle). Lower bounds only: numpy, pandas, scikit-learn,
+# scipy, matplotlib and ipykernel are NOT listed on purpose, so pip never replaces what the running
+# kernel has already loaded. The exact versions the code was tested with are in requirements.txt.
+duckdb>=2.0.1
+pyspark>=4.0
+optbinning>=1.1.0
+shap>=0.54.1
+lightgbm>=4.0
+pyarrow>=14.0
+PyYAML>=6.0
+joblib>=1.2
+nbconvert>=7.0

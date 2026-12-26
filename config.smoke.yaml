@@ -1,0 +1,6 @@
+# Smoke test only: sample-size sensitive thresholds. Never used on the real data.
+leakage:
+  min_bads_per_split: 100
+  min_month_rows: 30
+  shuffle_max_rows: 20000
+  label_shuffle_auc_band: [0.40, 0.60]
