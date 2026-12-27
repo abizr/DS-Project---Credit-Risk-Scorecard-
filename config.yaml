@@ -17,7 +17,7 @@ leakage:
   valid_test_auc_gap_max: 0.03
   oot_auc_investigate_above: 0.72
 features:
-  exclude: []  # drop candidate features here (note why in docs/leakage_audit.md); never relax a gate instead
+  exclude: [tot_coll_amt, tot_cur_bal, total_rev_hi_lim]  # drop candidate features here (note why in docs/leakage_audit.md); never relax a gate instead
 scorecard:
   base_score: 600
   base_odds: 50
