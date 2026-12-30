@@ -1,0 +1,653 @@
+{
+  "run_metadata": {
+    "git_commit": "ac8945e2b7ee47cbd7762c67b149fbf42c5ea1a8",
+    "date": "2026-12-26",
+    "python": "3.13.18",
+    "libraries": {
+      "pandas": "2.3.3",
+      "numpy": "2.1.3",
+      "scikit-learn": "1.6.1",
+      "lightgbm": "4.6.0",
+      "optbinning": "1.1.0",
+      "pyspark": "4.0.4"
+    },
+    "seed": 42,
+    "smoke": false,
+    "splits": {
+      "train": {
+        "n": 143892,
+        "bads": 18281,
+        "bad_rate": 0.12704667389430963
+      },
+      "valid": {
+        "n": 162570,
+        "bads": 22315,
+        "bad_rate": 0.13726394783785445
+      },
+      "test": {
+        "n": 283026,
+        "bads": 42132,
+        "bad_rate": 0.14886264866125373
+      }
+    }
+  },
+  "validation": {
+    "scorecard": {
+      "train": {
+        "auc": 0.6520993631039145,
+        "gini": 0.30419872620782895,
+        "ks": 0.21991247594623292
+      },
+      "valid": {
+        "auc": 0.6474000832627662,
+        "gini": 0.2948001665255324,
+        "ks": 0.21319702462815943
+      },
+      "test": {
+        "auc": 0.6489761826336585,
+        "gini": 0.29795236526731705,
+        "ks": 0.21476776043321982
+      }
+    },
+    "lightgbm": {
+      "train": {
+        "auc": 0.6986502796386946,
+        "gini": 0.3973005592773893,
+        "ks": 0.286137870097963
+      },
+      "valid": {
+        "auc": 0.6635818087909771,
+        "gini": 0.3271636175819541,
+        "ks": 0.23587843540285724
+      },
+      "test": {
+        "auc": 0.664942244128879,
+        "gini": 0.32988448825775807,
+        "ks": 0.23883782837724693
+      }
+    },
+    "benchmark": {
+      "auc_model": 0.6489761826336585,
+      "auc_grade": 0.6675305338550637
+    },
+    "gaps": {
+      "train_valid_auc_gap": 0.004699279841148263,
+      "valid_test_auc_gap": -0.0015760993708923143
+    }
+  },
+  "tables": {
+    "calibration_scorecard_test": [
+      {
+        "bin": 1,
+        "n": 28303,
+        "mean_pd": 0.0410676130433069,
+        "bad_rate": 0.04427092534360315
+      },
+      {
+        "bin": 2,
+        "n": 28303,
+        "mean_pd": 0.06450617735940037,
+        "bad_rate": 0.07659965374695261
+      },
+      {
+        "bin": 3,
+        "n": 28302,
+        "mean_pd": 0.08037728025725834,
+        "bad_rate": 0.09960426824959367
+      },
+      {
+        "bin": 4,
+        "n": 28303,
+        "mean_pd": 0.09455911352049624,
+        "bad_rate": 0.11712539306787266
+      },
+      {
+        "bin": 5,
+        "n": 28302,
+        "mean_pd": 0.10882087359454591,
+        "bad_rate": 0.1367747862341884
+      },
+      {
+        "bin": 6,
+        "n": 28303,
+        "mean_pd": 0.12399639978890653,
+        "bad_rate": 0.1550719005052468
+      },
+      {
+        "bin": 7,
+        "n": 28302,
+        "mean_pd": 0.1410393567629902,
+        "bad_rate": 0.17104798247473676
+      },
+      {
+        "bin": 8,
+        "n": 28303,
+        "mean_pd": 0.16181005393047457,
+        "bad_rate": 0.1957036356569975
+      },
+      {
+        "bin": 9,
+        "n": 28302,
+        "mean_pd": 0.19000258194321581,
+        "bad_rate": 0.22139778107554237
+      },
+      {
+        "bin": 10,
+        "n": 28303,
+        "mean_pd": 0.25024555375065655,
+        "bad_rate": 0.2710313394339823
+      }
+    ],
+    "backtest_scorecard": [
+      {
+        "year": 2012,
+        "n": 43470,
+        "predicted_pd": 0.1273327055475513,
+        "actual_bad_rate": 0.13579480101219232
+      },
+      {
+        "year": 2013,
+        "n": 100422,
+        "predicted_pd": 0.12686365713630043,
+        "actual_bad_rate": 0.12325984346059628
+      },
+      {
+        "year": 2014,
+        "n": 162570,
+        "predicted_pd": 0.12993610745828882,
+        "actual_bad_rate": 0.13726394783785445
+      },
+      {
+        "year": 2015,
+        "n": 283026,
+        "predicted_pd": 0.125642437962377,
+        "actual_bad_rate": 0.14886264866125373
+      }
+    ],
+    "shap_top": [
+      {
+        "feature": "fico_range_low",
+        "mean_abs_shap": 0.2470330945961215
+      },
+      {
+        "feature": "annual_inc",
+        "mean_abs_shap": 0.1624174820465823
+      },
+      {
+        "feature": "inq_last_6mths",
+        "mean_abs_shap": 0.1370798550152746
+      },
+      {
+        "feature": "loan_to_income",
+        "mean_abs_shap": 0.11513685154538
+      },
+      {
+        "feature": "dti",
+        "mean_abs_shap": 0.1082044029531767
+      },
+      {
+        "feature": "purpose",
+        "mean_abs_shap": 0.093286653025434
+      },
+      {
+        "feature": "revol_bal",
+        "mean_abs_shap": 0.0923293002424956
+      },
+      {
+        "feature": "home_ownership",
+        "mean_abs_shap": 0.0834657306920588
+      },
+      {
+        "feature": "open_acc",
+        "mean_abs_shap": 0.0758876729089551
+      },
+      {
+        "feature": "mths_since_last_delinq",
+        "mean_abs_shap": 0.0681023381464061
+      }
+    ],
+    "iv_top": [
+      {
+        "feature": "fico_range_low",
+        "iv": 0.13225078650521205
+      },
+      {
+        "feature": "annual_inc",
+        "iv": 0.09853829818244048
+      },
+      {
+        "feature": "loan_to_income",
+        "iv": 0.04757896334425814
+      },
+      {
+        "feature": "dti",
+        "iv": 0.0420890028371311
+      },
+      {
+        "feature": "home_ownership",
+        "iv": 0.03458474769807213
+      },
+      {
+        "feature": "revol_util",
+        "iv": 0.030292372425432784
+      },
+      {
+        "feature": "inq_last_6mths",
+        "iv": 0.02836779079689291
+      },
+      {
+        "feature": "purpose",
+        "iv": 0.02499254066321819
+      },
+      {
+        "feature": "credit_history_years",
+        "iv": 0.022837930579940827
+      }
+    ],
+    "psi_score_by_period": [
+      {
+        "period": "2014Q1",
+        "psi": 0.0021638149211810004,
+        "status": "stable"
+      },
+      {
+        "period": "2014Q2",
+        "psi": 0.0022306490349409706,
+        "status": "stable"
+      },
+      {
+        "period": "2014Q3",
+        "psi": 0.0020014785789684067,
+        "status": "stable"
+      },
+      {
+        "period": "2014Q4",
+        "psi": 0.005429302317506515,
+        "status": "stable"
+      },
+      {
+        "period": "2015Q1",
+        "psi": 0.0024492248383776896,
+        "status": "stable"
+      },
+      {
+        "period": "2015Q2",
+        "psi": 0.0005228153282236078,
+        "status": "stable"
+      },
+      {
+        "period": "2015Q3",
+        "psi": 0.004161886000741406,
+        "status": "stable"
+      },
+      {
+        "period": "2015Q4",
+        "psi": 0.006246535043970568,
+        "status": "stable"
+      }
+    ],
+    "performance_by_quarter": [
+      {
+        "period": "2014Q1",
+        "n": 34074,
+        "auc": 0.6398530941996741,
+        "ks": 0.20703410607911932
+      },
+      {
+        "period": "2014Q2",
+        "n": 37881,
+        "auc": 0.6500256367150132,
+        "ks": 0.22156535710938302
+      },
+      {
+        "period": "2014Q3",
+        "n": 40595,
+        "auc": 0.6527416415317915,
+        "ks": 0.22083575522198817
+      },
+      {
+        "period": "2014Q4",
+        "n": 50020,
+        "auc": 0.6454940183329956,
+        "ks": 0.21172887159971016
+      },
+      {
+        "period": "2015Q1",
+        "n": 56568,
+        "auc": 0.6454180040679307,
+        "ks": 0.21690942577976874
+      },
+      {
+        "period": "2015Q2",
+        "n": 64222,
+        "auc": 0.6461884834894442,
+        "ks": 0.2145277419107548
+      },
+      {
+        "period": "2015Q3",
+        "n": 73567,
+        "auc": 0.6528956878496995,
+        "ks": 0.21875624582285735
+      },
+      {
+        "period": "2015Q4",
+        "n": 88669,
+        "auc": 0.65016090352895,
+        "ks": 0.21747598928343603
+      }
+    ],
+    "cutoff_curve_valid": [
+      {
+        "cutoff": 485.0,
+        "approval_rate": 1.0,
+        "bad_rate_approved": 0.13726394783785445
+      },
+      {
+        "cutoff": 490.0,
+        "approval_rate": 1.0,
+        "bad_rate_approved": 0.13726394783785445
+      },
+      {
+        "cutoff": 495.0,
+        "approval_rate": 0.9999077320538845,
+        "bad_rate_approved": 0.137252007013011
+      },
+      {
+        "cutoff": 500.0,
+        "approval_rate": 0.9995202066801993,
+        "bad_rate_approved": 0.13712675085542672
+      },
+      {
+        "cutoff": 505.0,
+        "approval_rate": 0.9973918927231347,
+        "bad_rate_approved": 0.1367471291305367
+      },
+      {
+        "cutoff": 510.0,
+        "approval_rate": 0.9914436857968875,
+        "bad_rate_approved": 0.135762103003493
+      },
+      {
+        "cutoff": 515.0,
+        "approval_rate": 0.9768284431321892,
+        "bad_rate_approved": 0.13366875940630846
+      },
+      {
+        "cutoff": 520.0,
+        "approval_rate": 0.9463800209140678,
+        "bad_rate_approved": 0.1296627300085146
+      },
+      {
+        "cutoff": 525.0,
+        "approval_rate": 0.894851448606754,
+        "bad_rate_approved": 0.12345679012345678
+      },
+      {
+        "cutoff": 530.0,
+        "approval_rate": 0.8189887433105739,
+        "bad_rate_approved": 0.11582283709996019
+      },
+      {
+        "cutoff": 535.0,
+        "approval_rate": 0.7200836562711448,
+        "bad_rate_approved": 0.1065656393084125
+      },
+      {
+        "cutoff": 540.0,
+        "approval_rate": 0.6048778987513072,
+        "bad_rate_approved": 0.09627294452636397
+      },
+      {
+        "cutoff": 545.0,
+        "approval_rate": 0.48475733530171616,
+        "bad_rate_approved": 0.08544926212138515
+      },
+      {
+        "cutoff": 550.0,
+        "approval_rate": 0.3710401673125423,
+        "bad_rate_approved": 0.07647546419098143
+      },
+      {
+        "cutoff": 555.0,
+        "approval_rate": 0.26944700744294764,
+        "bad_rate_approved": 0.06627248653091042
+      },
+      {
+        "cutoff": 560.0,
+        "approval_rate": 0.18696561481208096,
+        "bad_rate_approved": 0.056719855239348575
+      },
+      {
+        "cutoff": 565.0,
+        "approval_rate": 0.12455557605954358,
+        "bad_rate_approved": 0.04711343770062719
+      },
+      {
+        "cutoff": 570.0,
+        "approval_rate": 0.08027926431690964,
+        "bad_rate_approved": 0.03992031261972263
+      },
+      {
+        "cutoff": 575.0,
+        "approval_rate": 0.04989235406286523,
+        "bad_rate_approved": 0.03427444211564542
+      },
+      {
+        "cutoff": 580.0,
+        "approval_rate": 0.030442271021713724,
+        "bad_rate_approved": 0.030309153364316024
+      },
+      {
+        "cutoff": 585.0,
+        "approval_rate": 0.017647782493695023,
+        "bad_rate_approved": 0.02753572673405368
+      },
+      {
+        "cutoff": 590.0,
+        "approval_rate": 0.010112566894260934,
+        "bad_rate_approved": 0.024330900243309004
+      },
+      {
+        "cutoff": 595.0,
+        "approval_rate": 0.005622193516638986,
+        "bad_rate_approved": 0.019693654266958426
+      },
+      {
+        "cutoff": 600.0,
+        "approval_rate": 0.002712677615796272,
+        "bad_rate_approved": 0.013605442176870748
+      },
+      {
+        "cutoff": 605.0,
+        "approval_rate": 0.0010764593713477272,
+        "bad_rate_approved": 0.005714285714285714
+      },
+      {
+        "cutoff": 610.0,
+        "approval_rate": 0.00018453589223103894,
+        "bad_rate_approved": 0.0
+      },
+      {
+        "cutoff": 615.0,
+        "approval_rate": 3.075598203850649e-05,
+        "bad_rate_approved": 0.0
+      },
+      {
+        "cutoff": 620.0,
+        "approval_rate": 0.0,
+        "bad_rate_approved": null
+      }
+    ],
+    "financial_impact_test": [
+      {
+        "cutoff": 540.0,
+        "approval_rate": 0.633772162274844,
+        "approved_exposure": 2464115550.0,
+        "expected_loss": 196698346.6054889,
+        "expected_loss_rate": 0.07982513101120152,
+        "actual_loss": 244397175.39000002,
+        "actual_loss_rate": 0.09918251414386797
+      }
+    ],
+    "bands_test": [
+      {
+        "band": 1,
+        "score_min": 488.4224332463995,
+        "score_max": 531.8445395780296,
+        "n": 55568,
+        "bad_rate": 0.24697667722430175
+      },
+      {
+        "band": 2,
+        "score_min": 531.8449996780184,
+        "score_max": 541.0273610049978,
+        "n": 54757,
+        "bad_rate": 0.18518180323976843
+      },
+      {
+        "band": 3,
+        "score_min": 541.0279393951117,
+        "score_max": 549.3788233686115,
+        "n": 55394,
+        "bad_rate": 0.14743474022457306
+      },
+      {
+        "band": 4,
+        "score_min": 549.3790425481944,
+        "score_max": 559.7912725838696,
+        "n": 57703,
+        "bad_rate": 0.11077413652669706
+      },
+      {
+        "band": 5,
+        "score_min": 559.7913719470431,
+        "score_max": 617.0069759556044,
+        "n": 59604,
+        "bad_rate": 0.06222736729078585
+      }
+    ]
+  },
+  "leakage": [
+    {
+      "name": "L1 allowlist",
+      "passed": true,
+      "value": 28.0,
+      "threshold": "all features allowed",
+      "detail": "28 features"
+    },
+    {
+      "name": "L2 split integrity",
+      "passed": true,
+      "value": 18281.0,
+      "threshold": "ordered, disjoint, >= 5000 bads per split",
+      "detail": "bads per split: {'train': 18281, 'valid': 22315}"
+    },
+    {
+      "name": "L3 fit on train only",
+      "passed": true,
+      "value": null,
+      "threshold": "stored stats == train stats",
+      "detail": "ok"
+    },
+    {
+      "name": "L4 label shuffle",
+      "passed": true,
+      "value": 0.48723863634539166,
+      "threshold": "AUC in [0.47, 0.53]",
+      "detail": "AUCs {'scorecard': 0.503, 'lightgbm': 0.487}"
+    },
+    {
+      "name": "L5 single-feature AUC",
+      "passed": true,
+      "value": 0.5959330206455632,
+      "threshold": "<= 0.7",
+      "detail": "no feature above the limit"
+    },
+    {
+      "name": "L6 int_rate proxy",
+      "passed": true,
+      "value": 0.3272473306507824,
+      "threshold": "|corr| <= 0.8, R2 <= 0.7",
+      "detail": "max |corr| 0.636, R2 0.327"
+    },
+    {
+      "name": "L7 monthly availability",
+      "passed": true,
+      "value": 25.763710242668463,
+      "threshold": "jump < 30 pp",
+      "detail": "stable availability"
+    },
+    {
+      "name": "L8 generalization gap (scorecard)",
+      "passed": true,
+      "value": 0.004699279841148263,
+      "threshold": "train-valid <= 0.05, valid-test <= 0.03",
+      "detail": "train-valid gap 0.005; valid-test not evaluated yet"
+    },
+    {
+      "name": "L8 generalization gap (lightgbm)",
+      "passed": true,
+      "value": 0.03506847084771758,
+      "threshold": "train-valid <= 0.05, valid-test <= 0.03",
+      "detail": "train-valid gap 0.035; valid-test not evaluated yet"
+    },
+    {
+      "name": "L9 attribution concentration",
+      "passed": true,
+      "value": 0.1576192333194964,
+      "threshold": "SHAP share <= 0.4, IV <= 0.5",
+      "detail": "top SHAP share 16% (fico_range_low), max IV 0.13"
+    },
+    {
+      "name": "L10 plausibility",
+      "passed": true,
+      "value": 0.6635818087909771,
+      "threshold": "AUC <= 0.72",
+      "detail": "AUCs {'scorecard_valid': np.float64(0.647), 'lightgbm_valid': np.float64(0.664)}"
+    },
+    {
+      "name": "L2 split integrity",
+      "passed": true,
+      "value": 18281.0,
+      "threshold": "ordered, disjoint, >= 5000 bads per split",
+      "detail": "bads per split: {'train': 18281, 'valid': 22315, 'test': 42132}"
+    },
+    {
+      "name": "L8 generalization gap (scorecard) incl. test",
+      "passed": true,
+      "value": 0.004699279841148263,
+      "threshold": "train-valid <= 0.05, valid-test <= 0.03",
+      "detail": "train-valid gap 0.005; valid-test gap -0.002"
+    },
+    {
+      "name": "L8 generalization gap (lightgbm) incl. test",
+      "passed": true,
+      "value": 0.03506847084771758,
+      "threshold": "train-valid <= 0.05, valid-test <= 0.03",
+      "detail": "train-valid gap 0.035; valid-test gap -0.001"
+    },
+    {
+      "name": "L10 plausibility",
+      "passed": true,
+      "value": 0.664942244128879,
+      "threshold": "AUC <= 0.72",
+      "detail": "AUCs {'scorecard_valid': 0.647, 'scorecard_test': 0.649, 'lightgbm_valid': 0.664, 'lightgbm_test': 0.665}"
+    }
+  ],
+  "monitoring": {
+    "score_psi_max": 0.006246535043970568,
+    "score_psi_status": "stable",
+    "features_to_retrain": [],
+    "latest_period": "2015Q4"
+  },
+  "strategy": {
+    "lgd": 0.9309862929257674,
+    "cutoff": 540.0,
+    "approval_rate": 0.633772162274844,
+    "bad_rate_approved": 0.10820408754892014,
+    "base_bad_rate": 0.14886264866125373,
+    "expected_loss_rate": 0.07982513101120152,
+    "actual_loss_rate": 0.09918251414386797,
+    "n_bands": 5
+  }
+}

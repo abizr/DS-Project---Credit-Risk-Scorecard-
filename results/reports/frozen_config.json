@@ -1,0 +1,56 @@
+{
+  "git_commit": "ac8945e2b7ee47cbd7762c67b149fbf42c5ea1a8",
+  "frozen_at": "2026-12-26T15:22:36+00:00",
+  "features": [
+    "loan_amnt",
+    "emp_length",
+    "home_ownership",
+    "annual_inc",
+    "verification_status",
+    "purpose",
+    "dti",
+    "delinq_2yrs",
+    "fico_range_low",
+    "fico_range_high",
+    "inq_last_6mths",
+    "mths_since_last_delinq",
+    "mths_since_last_record",
+    "mths_since_last_major_derog",
+    "open_acc",
+    "pub_rec",
+    "revol_bal",
+    "revol_util",
+    "total_acc",
+    "initial_list_status",
+    "application_type",
+    "collections_12_mths_ex_med",
+    "acc_now_delinq",
+    "pub_rec_bankruptcies",
+    "tax_liens",
+    "loan_to_income",
+    "credit_history_years",
+    "fico_avg"
+  ],
+  "lgbm_params": {
+    "num_leaves": 15,
+    "learning_rate": 0.03,
+    "min_child_samples": 200,
+    "best_iteration": 440
+  },
+  "files_sha256": {
+    "models/scorecard.joblib": "58a9c21f747707e90ffb8864869c593aa5279904053df3b19198ed48cae2482d",
+    "models/lgbm.joblib": "de8742d3a98a687b8de3ef0cac5b160567beb50d478b7285687814d1d8d36696",
+    "reports/scorecard_points.csv": "78e79bc9b96e0c04ccc0c33e4702985258c4441ad607f1f12fe7a50b970db346"
+  },
+  "cutoff_method": "lowest cutoff on validation whose approved bad rate is at most strategy.target_bad_rate_ratio times the validation bad rate",
+  "cutoff_score": 540.0,
+  "band_edges": [
+    531.844550427565,
+    541.0278525162895,
+    549.3789483259038,
+    559.791339504433
+  ],
+  "lgd": 0.9309862929257674,
+  "valid_bad_rate": 0.13726394783785445,
+  "target_bad_rate_ratio": 0.75
+}

@@ -1,0 +1,112 @@
+{
+  "stage": "pre-test",
+  "results": [
+    {
+      "name": "L1 allowlist",
+      "passed": true,
+      "value": 28.0,
+      "threshold": "all features allowed",
+      "detail": "28 features"
+    },
+    {
+      "name": "L2 split integrity",
+      "passed": true,
+      "value": 18281.0,
+      "threshold": "ordered, disjoint, >= 5000 bads per split",
+      "detail": "bads per split: {'train': 18281, 'valid': 22315}"
+    },
+    {
+      "name": "L3 fit on train only",
+      "passed": true,
+      "value": null,
+      "threshold": "stored stats == train stats",
+      "detail": "ok"
+    },
+    {
+      "name": "L4 label shuffle",
+      "passed": true,
+      "value": 0.48723863634539166,
+      "threshold": "AUC in [0.47, 0.53]",
+      "detail": "AUCs {'scorecard': 0.503, 'lightgbm': 0.487}"
+    },
+    {
+      "name": "L5 single-feature AUC",
+      "passed": true,
+      "value": 0.5959330206455632,
+      "threshold": "<= 0.7",
+      "detail": "no feature above the limit"
+    },
+    {
+      "name": "L6 int_rate proxy",
+      "passed": true,
+      "value": 0.3272473306507824,
+      "threshold": "|corr| <= 0.8, R2 <= 0.7",
+      "detail": "max |corr| 0.636, R2 0.327"
+    },
+    {
+      "name": "L7 monthly availability",
+      "passed": true,
+      "value": 25.763710242668463,
+      "threshold": "jump < 30 pp",
+      "detail": "stable availability"
+    },
+    {
+      "name": "L8 generalization gap (scorecard)",
+      "passed": true,
+      "value": 0.004699279841148263,
+      "threshold": "train-valid <= 0.05, valid-test <= 0.03",
+      "detail": "train-valid gap 0.005; valid-test not evaluated yet"
+    },
+    {
+      "name": "L8 generalization gap (lightgbm)",
+      "passed": true,
+      "value": 0.03506847084771758,
+      "threshold": "train-valid <= 0.05, valid-test <= 0.03",
+      "detail": "train-valid gap 0.035; valid-test not evaluated yet"
+    },
+    {
+      "name": "L9 attribution concentration",
+      "passed": true,
+      "value": 0.1576192333194964,
+      "threshold": "SHAP share <= 0.4, IV <= 0.5",
+      "detail": "top SHAP share 16% (fico_range_low), max IV 0.13"
+    },
+    {
+      "name": "L10 plausibility",
+      "passed": true,
+      "value": 0.6635818087909771,
+      "threshold": "AUC <= 0.72",
+      "detail": "AUCs {'scorecard_valid': np.float64(0.647), 'lightgbm_valid': np.float64(0.664)}"
+    }
+  ],
+  "post_test_results": [
+    {
+      "name": "L2 split integrity",
+      "passed": true,
+      "value": 18281.0,
+      "threshold": "ordered, disjoint, >= 5000 bads per split",
+      "detail": "bads per split: {'train': 18281, 'valid': 22315, 'test': 42132}"
+    },
+    {
+      "name": "L8 generalization gap (scorecard) incl. test",
+      "passed": true,
+      "value": 0.004699279841148263,
+      "threshold": "train-valid <= 0.05, valid-test <= 0.03",
+      "detail": "train-valid gap 0.005; valid-test gap -0.002"
+    },
+    {
+      "name": "L8 generalization gap (lightgbm) incl. test",
+      "passed": true,
+      "value": 0.03506847084771758,
+      "threshold": "train-valid <= 0.05, valid-test <= 0.03",
+      "detail": "train-valid gap 0.035; valid-test gap -0.001"
+    },
+    {
+      "name": "L10 plausibility",
+      "passed": true,
+      "value": 0.664942244128879,
+      "threshold": "AUC <= 0.72",
+      "detail": "AUCs {'scorecard_valid': 0.647, 'scorecard_test': 0.649, 'lightgbm_valid': 0.664, 'lightgbm_test': 0.665}"
+    }
+  ]
+}
